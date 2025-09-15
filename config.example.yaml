@@ -1,0 +1,16 @@
+server:
+  address: "localhost:8080"
+  timeout: 4s
+  idle_timeout: 60s
+
+database:
+  host: "localhost"
+  port: 5432
+  username: "postgres"
+  password: "postgres"
+  db_name: "booktracker_db"
+  ssl_mode: "disable"
+
+logging:
+  level: "local" # local, dev, prod
+  file_path: "./logs/app.log" # will be using during 'prod' environment
