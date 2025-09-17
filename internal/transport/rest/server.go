@@ -31,9 +31,12 @@ func Init(cfg *config.Config, db database.Database) *HTTPServer {
 
 func (s *HTTPServer) registerHandlers() {
 	bookHandler := handlers.InitBookHandler(s.db)
+	publisherHandler := handlers.InitPublisherHandler(s.db)
 
 	s.Router.Post("/books", bookHandler.CreateBook)
 	s.Router.Get("/books/{id}", bookHandler.GetBookByID)
+
+	s.Router.Post("/publishers", publisherHandler.CreatePublisher)
 }
 
 func (s *HTTPServer) Start() error {

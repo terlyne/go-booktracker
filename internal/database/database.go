@@ -18,4 +18,5 @@ type BookRepository interface {
 
 type PublisherRepository interface {
 	GetPublisherByID(publisherID uuid.UUID) (*models.Publisher, error)
+	CreatePublisher(publisher *models.Publisher) (*models.Publisher, error)
 }

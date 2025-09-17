@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/go-chi/chi"
 	"github.com/google/uuid"
 	"github.com/terlyne/go-booktracker/internal/database"
 	"github.com/terlyne/go-booktracker/internal/services"
@@ -64,13 +65,13 @@ func (h *BookHandler) CreateBook(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *BookHandler) GetBookByID(w http.ResponseWriter, r *http.Request) {
-	QueryBookID := r.URL.Query().Get("id")
-	if QueryBookID == "" {
+	bookIDStr := chi.URLParam(r, "id")
+	if bookIDStr == "" {
 		http.Error(w, "Invalid parameter", http.StatusBadRequest)
 		return
 	}
 
-	bookID, err := uuid.Parse(QueryBookID)
+	bookID, err := uuid.Parse(bookIDStr)
 	if err != nil {
 		http.Error(w, "Invalid ID", http.StatusBadRequest)
 		return
